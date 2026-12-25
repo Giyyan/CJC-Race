@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I Chose CJC Race</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--turf:#0f5c43;--night:#093b2c;--rail:#fffdf5;--ink:#17251f;--gold:#ffc933;--silk:#e8434f}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+ background:repeating-linear-gradient(90deg,var(--turf) 0 90px,var(--night) 90px 180px)}
+header{text-align:center;padding:56px 20px 28px;color:var(--rail)}
+h1{font:400 clamp(2.4rem,8vw,4.5rem)/1.05 'Lilita One',Impact,sans-serif;text-shadow:4px 4px 0 var(--silk)}
+header p{margin-top:14px;font-size:1.1rem}
+nav{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+button{font:400 1.15rem 'Lilita One',Impact,sans-serif;padding:13px 32px;border-radius:99px;
+ border:3px solid var(--gold);background:transparent;color:var(--rail);cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-3px)}
+button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--rail);outline-offset:3px}
+.track{position:sticky;top:0;height:44px;background:var(--night);border-block:4px dashed var(--rail)}
+#horse{position:absolute;top:2px;left:0;font-size:1.7rem}
+#horse span{display:inline-block;transform:scaleX(-1)}
+.flag{position:absolute;right:6px;top:4px;font-size:1.4rem}
+main{max-width:720px;margin:32px auto;padding:0 16px}
+article{background:var(--rail);border-radius:20px;padding:clamp(22px,6vw,48px);
+ border-top:14px solid var(--silk);box-shadow:0 18px 40px #0006;line-height:1.75;animation:in .5s ease}
+h2{font:400 2rem 'Lilita One',Impact,sans-serif;color:var(--turf);margin-bottom:18px}
+article p{margin-bottom:16px}
+article p:last-child{font-weight:700;color:var(--turf)}
+footer{text-align:center;color:var(--rail);padding:8px 20px 40px;font-size:.9rem}
+@keyframes in{from{opacity:0;transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Why I Chose CJC Race</h1>
+  <p>Every player has their own story. This is mine.</p>
+  <nav>
+    <button data-show="story" aria-pressed="true">My Story</button>
+    <button data-show="article" aria-pressed="false">My Article</button>
+  </nav>
+</header>
+
+<div class="track" aria-hidden="true">
+  <div id="horse"><span>🏇</span></div><div class="flag">🏁</div>
+</div>
+
+<main>
+<article id="story">
+<h2>My Story</h2>
+<p>Gaming has been my favorite hobby for as long as I can remember. When I was younger, I only played because it brought me joy, but as time passed, I began to wonder if my passion could turn into something more. I dreamed of being able to earn while doing the thing I loved most.</p>
+<p>I spent a long time searching. I hopped from one Web3 game to another, hoping each new one would be stable enough to trust. Unfortunately, every single one eventually shut down or became inactive, leaving me discouraged and almost ready to give up entirely.</p>
+<p>I first heard about CJC Race through one of my close friends. I went in with very low expectations because of all my past disappointments, but I still decided to join anyway. Little did I know that this decision would completely shift things for me.</p>
+<p>Thanks to CJC Race, I now have the means to support my mom in ways I couldn’t before. It also allowed me to save up for my plane ticket so I can travel and reunite with my other relatives. That alone already means the world to me.</p>
+<p>Even so, what truly keeps me coming back isn’t only the opportunity to earn. I genuinely get excited every race. Along my journey, I’ve met so many wonderful people. We push each other, cheer for one another, and chat even outside of competing.</p>
+<p>CJC Race isn’t just another racing game to me. It’s where I found hope again, helped my family, and built real friendships. This is the reason I chose to stay.</p>
+</article>
+
+<article id="article" hidden>
+<h2>My Article</h2>
+<p>Ever since I was small, I’ve always loved playing online games. It was just something I did for fun, something that made me happy whenever I had free time. But as I got older, I started thinking to myself, “Is it possible for me to actually earn money just by playing games?”</p>
+<p>That thought made me try so many different Web3 games. Every time I found a new one, I got really excited. I hoped that this would be the one that could help me. But sadly, none of them lasted. One by one, they slowly faded, and I felt so disappointed over and over again.</p>
+<p>Then one day, a friend told me about CJC Race. I didn’t expect much at first, but I decided to give it a shot anyway. And wow… it really changed everything for me.</p>
+<p>Because of CJC Race, I can now help my Mom. I was even able to buy a plane ticket so I can finally go visit my other relatives! For me, this is honestly one of the best games I’ve ever tried where I can earn.</p>
+<p>But you know what? It’s not all about the earnings. I really enjoy every race I join. I’ve met a lot of new people here too! We compete, talk, and share our experiences with each other.</p>
+<p>That’s why CJC Race is special to me. It’s not just a game. It’s a chance to help my family, and I found amazing friends along the way.</p>
+<p>Every player has their own story, and this is mine.</p>
+</article>
+</main>
+
+<footer>My personal experience, shared for the CJC Race Giveaway Challenge. Earnings vary and are not guaranteed.</footer>
+
+<script>
+const buttons = document.querySelectorAll('button[data-show]');
+const horse = document.getElementById('horse');
+
+// The horse runs toward the finish line as the reader scrolls
+function moveHorse() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const done = max > 0 ? Math.min(scrollY / max, 1) : 0;
+  horse.style.left = done * (horse.parentElement.clientWidth - 70) + 'px';
+}
+
+buttons.forEach(btn => btn.addEventListener('click', () => {
+  buttons.forEach(b => {
+    b.setAttribute('aria-pressed', b === btn);
+    document.getElementById(b.dataset.show).hidden = b !== btn;
+  });
+  moveHorse();
+}));
+
+addEventListener('scroll', moveHorse);
+addEventListener('resize', moveHorse);
+</script>
+</body>
+</html>
